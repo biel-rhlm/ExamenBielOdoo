@@ -1,6 +1,6 @@
 from odoo import models, fields, api
 
-
+# ej 1.1 
 class AcademyCourse(models.Model):
     _name = 'academy.course'
     _description = 'Academy Course'
@@ -25,10 +25,10 @@ class AcademyCourse(models.Model):
     _sql_constraints = [
         ('unique_course_name',
          'unique(name)',
-         'The course name must be unique.')
+         'El nombre del curso debe ser unico.')
     ]
 
-    # EJERCICIO 3.1
+  # ej 3.1
     available_seats = fields.Integer(
         string='Available Seats',
         compute='_compute_available_seats',
@@ -42,6 +42,14 @@ class AcademyCourse(models.Model):
                 lambda e: e.state == 'confirmed'
             )
             record.available_seats = record.max_students - len(confirmed)
+
+#Justifica por escrito los campos de dependencia elegidos:
+#  Los campos de dependencia elegidos son max_students y 
+# enrollment_ids.state ya que en max_students puede llegar a cambiar el 
+# número máximo de plazas del curso, por lo tanto, se tendria que 
+# recalcular de nuevo si eso cambia. En el caso de enrollment_ids.state, 
+# cuenta las matrículas en estado confirmed, por tanto si eso cambia 
+# no se podria usar esa matrícula, lo cual hace que sea una dependecia. 
 
 
 class AcademyEnrollment(models.Model):
@@ -69,7 +77,7 @@ class AcademyEnrollment(models.Model):
         default='draft'
     )
 
-    # EJERCICIO 3.2
+    # ej 3.2
     def name_get(self):
         result = []
         for record in self:

@@ -1,7 +1,7 @@
 from odoo import http
 from odoo.http import request
 
-
+# ej 3.3
 class AcademyController(http.Controller):
 
     @http.route('/academy/courses', type='http', auth='public', website=True)
